@@ -99,7 +99,7 @@ document.addEventListener('click', e => {
 const featM = $('#featModal');
 document.addEventListener('click', e => {
   const bt = e.target.closest('[data-feat]'); if (!bt || !featM) return;
-  $('#featBody').innerHTML = bt.parentElement.querySelector('template').innerHTML; openM(featM);
+  $('#featBody').innerHTML = bt.closest('[data-tpl]').querySelector('template').innerHTML; openM(featM);
 });
 addEventListener('keydown', e => { if (e.key === 'Escape') $$('.modal.open').forEach(closeM); });
 
@@ -252,3 +252,21 @@ if (feed) {
   add(); add(); add();
   setInterval(add, 2400);
 }
+
+
+/* tabbed explorer (Services, Solutions) */
+document.querySelectorAll('[data-ex]').forEach(ex => {
+  const tabs = [...ex.querySelectorAll('[data-ex-tab]')], panels = [...ex.querySelectorAll('[data-ex-panel]')];
+  const show = k => {
+    tabs.forEach(t => t.classList.toggle('on', t.dataset.exTab === k));
+    panels.forEach(p => p.classList.toggle('on', p.dataset.exPanel === k));
+    ex.querySelectorAll('[data-ex-line]').forEach(l => l.classList.toggle('on', l.dataset.exLine === k));
+  };
+  if (ex.hasAttribute('data-ex-hover') && matchMedia('(hover: hover)').matches) tabs.forEach(t => t.addEventListener('mouseenter', () => show(t.dataset.exTab)));
+  tabs.forEach(t => t.addEventListener('click', () => { show(t.dataset.exTab); try { history.replaceState(null, '', '#' + t.dataset.exTab); } catch (e) {} }));
+  const fromHash = () => {
+    const k = location.hash.slice(1);
+    if (k && tabs.some(t => t.dataset.exTab === k)) { show(k); ex.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  };
+  fromHash(); addEventListener('hashchange', fromHash);
+});
