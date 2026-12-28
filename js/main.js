@@ -12,13 +12,13 @@ const CFG = {
 
 // Demo video chapters: [start second, title, description]
 const CHAPTERS = [
-  [4, 'Dashboard overview', 'Sales, receivables, stock and invoice status on one live dashboard.'],
-  [7, 'Invoicing', 'Moving from quotation to invoice with items, quantities, rates and tax totals.'],
-  [11, 'Payments & reminders', 'Sending payment reminders with amount, due date and customer details.'],
-  [14, 'Mobile access', 'Checking sales, receivables and transactions from a phone.'],
-  [18, 'Stock & reports', 'Tracking stock levels and reviewing business performance.'],
-  [21, 'Users & roles', 'Role-based access control and an audit trail.'],
-  [25, 'Call to action', 'Book a free demo and subscribe.']
+  [0.5, 'Dashboard overview', 'Sales, receivables, stock and invoice status on one live dashboard.'],
+  [3.5, 'Invoicing', 'Moving from quotation to invoice with items, quantities, rates and tax totals.'],
+  [7.5, 'Payments & reminders', 'Sending payment reminders with amount, due date and customer details.'],
+  [10.5, 'Mobile access', 'Checking sales, receivables and transactions from a phone.'],
+  [14.5, 'Stock & reports', 'Tracking stock levels and reviewing business performance.'],
+  [17.5, 'Users & roles', 'Role-based access control and an audit trail.'],
+  [21.5, 'Call to action', 'Book a free demo and subscribe.']
 ];
 
 // Chatbot knowledge base: add a line to extend. k = keywords, a = answer (HTML allowed)
@@ -31,7 +31,7 @@ const KB = [
   { k: ['inventory', 'stock', 'item', 'product'], a: 'Yes. Inventory gives real-time stock and updates automatically from billing. <a href="services.html#inventory">Inventory module</a>' },
   { k: ['invoice', 'billing', 'bill', 'quotation', 'gst'], a: 'Billing covers quotation to invoice, sales orders and delivery challans. <a href="services.html#billing">Billing module</a>' },
   { k: ['purchase', 'vendor', 'supplier', 'payable'], a: 'Purchase orders, vendor master and payables are all connected to billing. <a href="services.html#purchase">Purchase module</a>' },
-  { k: ['crm', 'lead', 'customer', 'client'], a: 'CRM keeps customers and leads linked to every transaction. <a href="services.html#crm">CRM module</a>' },
+  { k: ['crm', 'lead', 'customer', 'client'], a: 'Customer records stay linked to every transaction.' },
   { k: ['project', 'costing', 'profit'], a: 'Project accounting tracks costs, billing and profitability per project. <a href="services.html#projects">Project module</a>' },
   { k: ['payment', 'expense', 'receipt', 'outstanding'], a: 'Receipts, vendor payments and expenses with live outstanding balances. <a href="services.html#payments">Payments module</a>' },
   { k: ['role', 'user', 'permission', 'access', 'team'], a: 'Yes, role-based access for every team member. <a href="features.html#users">Users & Roles</a>' },
@@ -44,7 +44,7 @@ const KB = [
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
-const fmt = s => String(Math.floor(s / 60)) + ':' + String(s % 60).padStart(2, '0');
+const fmt = s => String(Math.floor(s / 60)) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
 
 /* ---------- mobile drawer ---------- */
 const drawer = $('#drawer'), dpanel = $('#drawerPanel');
@@ -228,7 +228,6 @@ if (feed) {
     ['file', 'Invoice INV-2042 created', 'Rs 54,280 for Mahalaxmi Traders'],
     ['wallet', 'Payment received', 'Rs 25,000 from ABC Traders'],
     ['box', 'Low stock alert', 'Binding wire, 140 left in Main Warehouse'],
-    ['users', 'Lead moved to Proposal', 'Prime Solutions'],
     ['cart', 'PO-311 sent to vendor', 'Shree Steel, Rs 48,200'],
     ['truck', 'Challan DC-519 dispatched', 'Against SO-2212, Gaikwad Stores'],
     ['shield', 'Role updated', 'Accountant, changed by Admin']
@@ -270,3 +269,120 @@ document.querySelectorAll('[data-ex]').forEach(ex => {
   };
   fromHash(); addEventListener('hashchange', fromHash);
 });
+
+
+/* ---------- header: highlight that slides under the hovered link ---------- */
+const knav = $('.kn-nav'), kpill = $('.kn-pill');
+if (knav && kpill) {
+  $$('.kn-link', knav).forEach(a => a.addEventListener('mouseenter', () => {
+    const r = a.getBoundingClientRect(), n = knav.getBoundingClientRect();
+    kpill.style.width = r.width + 'px'; kpill.style.transform = `translateX(${r.left - n.left}px)`; kpill.style.opacity = 1;
+  }));
+  knav.addEventListener('mouseleave', () => { kpill.style.opacity = 0; });
+}
+
+/* ---------- hero video: pause button, slight tilt with the mouse ---------- */
+const hv = $('#heroVideo'), hp = $('#heroPause');
+if (hv && hp) {
+  const sync = () => { hp.classList.toggle('off', hv.paused); hp.setAttribute('aria-label', hv.paused ? 'Play animation' : 'Pause animation'); };
+  hv.addEventListener('play', sync); hv.addEventListener('pause', sync);
+  hp.addEventListener('click', () => hv.paused ? hv.play().catch(() => {}) : hv.pause());
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (calm) { hv.removeAttribute('autoplay'); hv.pause(); } else hv.play().catch(() => {});
+  sync();
+  const stage = $('.kh-stage'), screen = $('.kh-screen');
+  if (!calm && matchMedia('(hover: hover)').matches) {
+    stage.addEventListener('mousemove', e => {
+      const r = stage.getBoundingClientRect(), x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5;
+      screen.style.transform = `rotateY(${x * 7}deg) rotateX(${-y * 5}deg)`;
+    });
+    stage.addEventListener('mouseleave', () => { screen.style.transform = ''; });
+  }
+}
+
+/* ---------- pricing: a thin flowing light line rises and reveals each card; once per page load ---------- */
+(() => {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const TIME = 2800, STEP = 4;
+
+  document.querySelectorAll('.torn').forEach((card, index) => {
+    const cv = document.createElement('canvas'), c = cv.getContext('2d');
+    cv.className = 'burn-fx'; cv.setAttribute('aria-hidden', 'true'); card.appendChild(cv);
+    const paper = getComputedStyle(card).getPropertyValue('--paper').trim();
+    const inner = getComputedStyle(card, '::after').clipPath;   /* keep the torn border visible */
+    let w = 0, h = 0, pts = [], start = 0;
+
+    const size = () => {
+      const d = devicePixelRatio || 1;
+      w = card.offsetWidth; h = card.offsetHeight;
+      cv.width = w * d; cv.height = h * d; c.setTransform(d, 0, 0, d, 0, 0);
+      cv.style.clipPath = inner;
+      c.fillStyle = paper; c.fillRect(0, 0, w, h);
+    };
+
+    /* two flowing strands of golden light, like the streaks in the hero video */
+    const curve = (base, t, amp, shift) => {
+      const p = [];
+      for (let x = -8; x <= w + 8; x += STEP) {
+        const u = x / w;
+        p.push([x, base + Math.sin(u * 5.2 - t / 340 + index * 1.3 + shift) * amp
+                        + Math.sin(u * 9.5 - t / 520 + shift * 2) * amp * .3]);
+      }
+      return p;
+    };
+    const trace = p => { c.beginPath(); p.forEach((q, i) => c[i ? 'lineTo' : 'moveTo'](q[0], q[1])); };
+
+    /* stroke that is brightest around "head" and fades along the tail */
+    const streak = (p, head, width, rgb, alpha, blur) => {
+      const g = c.createLinearGradient(head - w, 0, head + w * .35, 0);
+      g.addColorStop(0, `rgba(${rgb},${alpha * .25})`);
+      g.addColorStop(.74, `rgba(${rgb},${alpha})`);
+      g.addColorStop(1, `rgba(${rgb},${alpha * .3})`);
+      trace(p); c.lineWidth = width; c.strokeStyle = g; c.lineJoin = c.lineCap = 'round';
+      c.shadowBlur = blur; c.shadowColor = '#ff9d1f'; c.stroke(); c.shadowBlur = 0;
+    };
+
+    const tick = now => {
+      start = start || now;
+      const t = now - start, s = t / TIME;
+      if (s >= 1) return cv.remove();
+
+      const base = h + 34 - (h + 78) * s;
+      const main = curve(base, t, 13, 0), twin = curve(base + 3, t, 19, 1.1);
+      const head = w * (.15 + .85 * ((t / 1200) % 1));
+
+      c.clearRect(0, 0, w, h);
+      c.save();                                           /* paper above the light */
+      c.fillStyle = paper; trace(main); c.lineTo(w + 20, -60); c.lineTo(-20, -60); c.closePath();
+      c.shadowColor = paper; c.shadowBlur = 8; c.fill(); c.restore();
+
+      streak(main, head, 4, '255,168,40', .55, 16);       /* warm glow */
+      streak(main, head, 1.8, '255,153,20', 1, 8);        /* thin golden line */
+      streak(main, head, .8, '255,250,225', 1, 2);        /* white core */
+      streak(twin, head, .9, '255,170,50', .75, 6);       /* faint companion */
+
+      const at = main[Math.max(0, Math.min(main.length - 1, Math.round((head + 8) / STEP)))];
+      const flare = c.createRadialGradient(at[0], at[1], 0, at[0], at[1], 14);
+      flare.addColorStop(0, 'rgba(255,255,240,1)');
+      flare.addColorStop(.3, 'rgba(255,190,60,.7)');
+      flare.addColorStop(1, 'rgba(255,160,30,0)');
+      c.fillStyle = flare; c.fillRect(at[0] - 14, at[1] - 14, 28, 28);
+
+      for (let i = 0; i < 26; i++) {                      /* fine dust drifting with the line */
+        const q = main[(i * 17 + Math.floor(t / 90)) % main.length];
+        const drift = (t / 700 + i * .37) % 1;
+        c.fillStyle = `rgba(245,150,25,${(1 - drift) * .8})`;
+        c.beginPath(); c.arc(q[0] - drift * 14, q[1] + Math.sin(i * 7) * 6 + drift * 12, .6 + (i % 3) * .35, 0, 7); c.fill();
+      }
+      requestAnimationFrame(tick);
+    };
+
+    size();
+    const io = new IntersectionObserver(e => {
+      if (!e[0].isIntersecting) return;
+      io.disconnect();
+      setTimeout(() => { size(); requestAnimationFrame(tick); }, 400);
+    }, { threshold: .35 });
+    io.observe(card);
+  });
+})();
