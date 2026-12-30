@@ -86,13 +86,13 @@ if (pr) {
 }
 
 /* ---------- modals + video ---------- */
-const demoM = $('#demoModal'), vidM = $('#videoModal'), mv = $('#modalVideo');
+const vidM = $('#videoModal'), mv = $('#modalVideo');
 const openM = m => { m.classList.add('open'); document.body.style.overflow = 'hidden'; };
 const closeM = m => { m.classList.remove('open'); document.body.style.overflow = ''; if (m === vidM) mv.pause(); };
 const seek = (v, t) => { const go = () => { v.currentTime = t; v.play().catch(() => {}); }; v.readyState > 0 ? go() : (v.addEventListener('loadedmetadata', go, { once: true }), v.load()); };
 function openVideo(t) { openM(vidM); mv.preload = 'auto'; if (t) seek(mv, t); else mv.play().catch(() => {}); }
 document.addEventListener('click', e => {
-  if (e.target.closest('[data-open-demo]')) { e.preventDefault(); if ($('#videoModal.open')) closeM(vidM); openM(demoM); }
+  if (e.target.closest('[data-open-demo]')) { e.preventDefault(); if (/demo\.html$/.test(location.pathname)) $('#demoForm')?.scrollIntoView({ behavior: 'smooth' }); else location.href = 'demo.html'; }
   else if (e.target.closest('[data-open-video]')) { e.preventDefault(); openVideo(0); }
   else if (e.target.closest('[data-close]') || e.target.classList.contains('modal-bg')) { $$('.modal.open').forEach(closeM); }
 });
