@@ -1,0 +1,55 @@
+/* one dark, full-width hero on every page except pricing */
+#main .kh-hero,#main .hx-hero,#main .kn-hero{color:#fff;background:radial-gradient(circle at 6% 95%,rgba(255,135,40,.9),transparent 38%),radial-gradient(circle at 92% 5%,rgba(255,100,130,.85),transparent 40%),radial-gradient(circle at 92% 98%,rgba(145,185,130,.9),transparent 42%),radial-gradient(circle at 30% 0,rgba(255,140,50,.38),transparent 34%),linear-gradient(135deg,#1c2544,#2a314c 55%,#2f4640)!important}
+#main{overflow-x:clip}
+/* full section, no box */
+#main .kn-hero{width:100vw;max-width:none;margin:-1.75rem 0 0 calc(50% - 50vw);border-radius:0;padding:56px max(24px,calc((100vw - 72rem)/2))}
+#main>section:first-child>div>.kn-hero:first-child{margin-bottom:-.75rem}
+#main .kn-hero.mb-10{margin-top:-3rem;margin-bottom:2.5rem}
+#main .hx-hero:before{content:none}
+#main .kn-copy h1,#main .kn-copy a{color:#fff}
+#main .kn-copy p{color:#dbe6e0}
+#main .kn-copy .kh-b{color:#fff;border-color:#a9c49c;background:rgba(255,255,255,.1)}
+#main .kh-hero .kh-title,#main .kh-hero .kh-title .hl{color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important}
+#main .kh-hero .kh-title .hl2{color:#ff9a45!important;-webkit-text-fill-color:#ff9a45!important}
+#main .kh-hero .kh-title .rt b{color:#ffc18a!important;-webkit-text-fill-color:#ffc18a!important}
+#main .kh-hero .kh-sub{color:#dbe6e0!important}
+
+/* glass diagram */
+.hx a[data-k="accounting"] .t-top{fill:url(#gx-accounting)}
+.hx a[data-k="accounting"] .t-side{fill:#ee5a00;opacity:.55}
+.hx a[data-k="accounting"]:hover .node,.hx a[data-k="accounting"]:focus-visible .node,.hx a[data-k="accounting"].on .node{filter:drop-shadow(0 0 18px #ffb45e)}
+.hx .wire[data-w="accounting"] .flow{stroke:#ffb45e;opacity:.85}
+.hx .wire[data-w="accounting"] .pulse{fill:#ffb45e;filter:drop-shadow(0 0 8px #ffb45e)}
+.hx a[data-k="crm"] .t-top{fill:url(#gx-crm)}
+.hx a[data-k="crm"] .t-side{fill:#6d45c9;opacity:.55}
+.hx a[data-k="crm"]:hover .node,.hx a[data-k="crm"]:focus-visible .node,.hx a[data-k="crm"].on .node{filter:drop-shadow(0 0 18px #c79bff)}
+.hx .wire[data-w="crm"] .flow{stroke:#c79bff;opacity:.85}
+.hx .wire[data-w="crm"] .pulse{fill:#c79bff;filter:drop-shadow(0 0 8px #c79bff)}
+.hx a[data-k="hrms"] .t-top{fill:url(#gx-hrms)}
+.hx a[data-k="hrms"] .t-side{fill:#3f8a52;opacity:.55}
+.hx a[data-k="hrms"]:hover .node,.hx a[data-k="hrms"]:focus-visible .node,.hx a[data-k="hrms"].on .node{filter:drop-shadow(0 0 18px #a8d996)}
+.hx .wire[data-w="hrms"] .flow{stroke:#a8d996;opacity:.85}
+.hx .wire[data-w="hrms"] .pulse{fill:#a8d996;filter:drop-shadow(0 0 8px #a8d996)}
+.hx a[data-k="leads"] .t-top{fill:url(#gx-leads)}
+.hx a[data-k="leads"] .t-side{fill:#d92c5c;opacity:.55}
+.hx a[data-k="leads"]:hover .node,.hx a[data-k="leads"]:focus-visible .node,.hx a[data-k="leads"].on .node{filter:drop-shadow(0 0 18px #ff8fab)}
+.hx .wire[data-w="leads"] .flow{stroke:#ff8fab;opacity:.85}
+.hx .wire[data-w="leads"] .pulse{fill:#ff8fab;filter:drop-shadow(0 0 8px #ff8fab)}
+.hx a[data-k="scraper"] .t-top{fill:url(#gx-scraper)}
+.hx a[data-k="scraper"] .t-side{fill:#1673b8;opacity:.55}
+.hx a[data-k="scraper"]:hover .node,.hx a[data-k="scraper"]:focus-visible .node,.hx a[data-k="scraper"].on .node{filter:drop-shadow(0 0 18px #7fd6ff)}
+.hx .wire[data-w="scraper"] .flow{stroke:#7fd6ff;opacity:.85}
+.hx .wire[data-w="scraper"] .pulse{fill:#7fd6ff;filter:drop-shadow(0 0 8px #7fd6ff)}
+.hx a .t-top{stroke:rgba(255,255,255,.85);stroke-width:2.5;stroke-linejoin:round}
+.hx a .t-shadow{fill:#000;opacity:.25}
+.hx a .ico{stroke:#fff}
+.hx a text{fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:2px}
+.hx a .node{transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .3s;transform-box:fill-box;transform-origin:center}
+.hx a:hover .node,.hx a.on .node{transform:scale(1.1)}
+.hx .wire .track{stroke:rgba(255,255,255,.22);stroke-width:8}
+.hx .wire.on .flow{opacity:1;stroke-width:5}
+.hx .hubdisc{fill:rgba(255,255,255,.94);stroke:#ffb06b;stroke-width:5}
+.hx .halo{fill:rgba(255,255,255,.14);stroke:rgba(255,255,255,.6);stroke-width:1.5;filter:drop-shadow(0 0 26px rgba(255,140,50,.85))}
+.hx .ring{stroke:rgba(255,255,255,.6)}
+.hx svg .dot{fill:#ffb06b}
+@media(prefers-reduced-motion:reduce){.hx a .node{transition:none}}

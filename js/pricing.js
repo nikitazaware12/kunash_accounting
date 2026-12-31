@@ -47,13 +47,65 @@
     $('#soWin').textContent = p.win;
     $('#soChips').innerHTML = p.chips.map(c => `<li class="rounded-lg bg-white px-3 py-2 text-xs font-medium text-navy shadow-soft">${c}</li>`).join('');
     $('#soPoints').innerHTML = p.points.map(item).join('');
-    $('#soRows').innerHTML = p.rows.map(([n, d, s]) => `<li class="flex items-center gap-2 rounded-xl bg-tint/60 p-2"><span class="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-brand text-xs font-bold text-white">${n[0]}</span><span class="min-w-0 flex-1"><b class="block truncate text-xs text-navy">${n}</b><span class="block truncate text-[11px] text-slate">${d}</span></span><span class="rounded-full bg-white px-2 py-0.5 text-[10px] font-semibold text-brand">${s}</span></li>`).join('');
+    $('#soRows').innerHTML = p.rows.map(([n, d, s], i) => `<li style="--i:${i}"><i>${n[0]}</i><span><b>${n}</b><small>${d}</small></span><em>${s}</em></li>`).join('');
     const at = tabs.indexOf(tab);
-    $('#soChart').innerHTML = [35, 55, 45, 70, 100].map((h, i) => `<i class="w-3 rounded-t bg-brand" style="height:${i < 4 ? Math.min(90, h + at * 7) : h}%"></i>`).join('');
+    $('#soChart').innerHTML = [30, 52, 42, 70, 100].map((h, i) => `<i style="--i:${i};height:${i < 4 ? Math.min(90, h + at * 6) : h}%"></i>`).join('');
     $('#soAllTitle').textContent = p.name + ': all features';
     $('#soList').innerHTML = p.points.concat(p.more).map(item).join('');
   };
   tabs.forEach(t => t.onclick = () => show(t));
   show(tabs[0]);
+  // Cards lie tilted at first, then stand up once the panel is on screen.
+  const panel = $('#soPanel');
+  new IntersectionObserver(([e], o) => {
+    if (e.isIntersecting) { setTimeout(() => panel.classList.add('up'), 600); o.disconnect(); }
+  }, { threshold: .35 }).observe(panel);
   $('#soMore').onclick = e => e.currentTarget.setAttribute('aria-expanded', !$('#soAll').classList.toggle('hidden'));
+})();
+
+// Middle plan card: rotates front to back, holds while hovered or focused.
+(() => {
+  const card = document.querySelector('#plans .pr-grid > article.pop');
+  if (!card) return;
+  const inner = document.createElement('div'), front = document.createElement('div');
+  inner.className = 'flip-in'; front.className = 'face front';
+  front.append(...[...card.children].filter(c => !c.classList.contains('absolute')));
+  const back = front.cloneNode(true);
+  back.className = 'face back';
+  const extra = document.createElement('ul');
+  extra.className = 'all-plans space-y-3 text-left text-sm';
+  document.querySelectorAll('#plans ul.mt-9 li').forEach(li => {
+    const item = document.createElement('li');
+    item.className = 'flex items-start gap-2.5';
+    item.textContent = li.textContent.trim();
+    extra.append(item);
+  });
+  back.querySelector('a').before(extra);
+  inner.append(front, back);
+  card.append(inner);
+  card.classList.add('flip');
+
+  // Turns without a break; on hover it settles on the nearest readable side.
+  let angle = 0, held = false, last = 0;
+  const draw = () => {
+    inner.style.transform = `rotateY(${angle}deg)`;
+    back.inert = Math.cos(angle * Math.PI / 180) > 0;
+    front.inert = !back.inert;
+  };
+  card.onmouseenter = card.onfocusin = () => { held = true; };
+  card.onmouseleave = card.onfocusout = () => { held = false; };
+  draw();
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const spin = now => {
+    const dt = Math.min(now - (last || now), 50);
+    last = now;
+    if (held) {
+      const side = Math.round(angle / 180) * 180;
+      angle = Math.abs(side - angle) < .5 ? side : angle + (side - angle) * Math.min(dt / 120, 1);
+    }
+    else angle += dt * 0.045;
+    draw();
+    requestAnimationFrame(spin);
+  };
+  requestAnimationFrame(spin);
 })();

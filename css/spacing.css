@@ -1,0 +1,8 @@
+/* one section gap for the whole website */
+:root{--sec:40px}
+main>section~section{padding-top:var(--sec)!important;padding-bottom:var(--sec)!important;margin-top:0!important;margin-bottom:0!important}
+main>section~section>.kx>div{padding-top:0!important;padding-bottom:0!important}
+/* page heading and its own content stay together */
+main>section.pb-3.pt-7+section{padding-top:12px!important}
+@media(max-width:760px){:root{--sec:28px}}
+main>section~section.hm-sec.hm-sec{padding-bottom:var(--sec)!important}

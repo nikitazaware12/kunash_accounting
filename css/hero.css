@@ -1,0 +1,18 @@
+/* hero for inner pages */
+.kn-hero{display:grid;gap:36px;align-items:center;padding:40px 24px;border-radius:32px;text-align:center;overflow:hidden;background:radial-gradient(circle at 5% 10%,rgba(255,154,61,.35),transparent 38%),radial-gradient(circle at 95% 90%,rgba(120,175,100,.38),transparent 40%),linear-gradient(135deg,#fff8f0,#ffecda)}
+#main .kn-copy h1{margin:0;font-size:clamp(1.8rem,3.6vw,2.8rem);line-height:1.15;color:#0b1533}
+#main .kn-copy h1+p{margin:14px 0 0;max-width:none}
+.kh-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:22px}
+.kh-btns button{padding:12px 24px;border-radius:99px;font-weight:700;font-size:14px;cursor:pointer;transition:transform .25s,box-shadow .25s}
+.kh-btns button:hover{transform:translateY(-3px);box-shadow:0 12px 20px -10px rgba(217,84,10,.6)}
+.kh-a{border:0;color:#fff;background:linear-gradient(100deg,#f4862b,#d9540a)}
+.kh-b{border:1.5px solid #5c8f4f;color:#3c6b30;background:rgba(255,255,255,.7)}
+.kn-art{position:relative;padding:22px 10px}
+.kn-art img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;border-radius:20px;border:6px solid rgba(255,255,255,.75);box-shadow:0 28px 40px -22px rgba(150,70,0,.55);animation:kh-float 6s ease-in-out infinite}
+.kn-art span{position:absolute;padding:8px 16px;border-radius:99px;font-size:12px;font-weight:700;color:#fff;background:linear-gradient(140deg,rgba(255,140,40,.92),rgba(232,85,10,.85));border:1px solid rgba(255,255,255,.7);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);animation:kh-float 4s calc(var(--i)*-1.3s) ease-in-out infinite}
+.kn-art span:nth-of-type(1){top:4px;left:0}
+.kn-art span:nth-of-type(2){top:45%;right:0;background:linear-gradient(140deg,rgba(125,185,105,.92),rgba(55,125,65,.88))}
+.kn-art span:nth-of-type(3){bottom:4px;left:12%}
+@media(min-width:1024px){.kn-hero{grid-template-columns:1fr 1.05fr;padding:48px;text-align:left}.kh-btns{justify-content:flex-start}}
+@keyframes kh-float{50%{translate:0 -9px}}
+@media(prefers-reduced-motion:reduce){.kn-hero *{animation:none!important;transition:none!important}}

@@ -1,0 +1,60 @@
+/* Desktop menu only (1280px+): curved "notch" navbar. Logo, buttons and mobile drawer are not styled here. */
+@media (min-width:1280px){
+.kn-bar:has(.kn-nav){padding-top:2px;padding-bottom:2px}
+.kn-nav{position:relative;isolation:auto;align-items:stretch;gap:0;height:56px;padding:0 22px;border-radius:999px;background:linear-gradient(180deg,#ffe9d5,#ffdfc2);box-shadow:inset 0 1px 3px rgba(194,65,12,.14)}
+.kn-nav .kn-pill{display:none}
+.kn-wave{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:inherit;overflow:hidden}
+.kn-nav>.nav-item{display:flex}
+
+.kn-nav a.kn-link{z-index:1;display:grid;grid-template-columns:auto;align-content:center;justify-content:center;justify-items:center;align-items:center;gap:0;min-width:64px;padding:0 .6rem 7px;background:none!important;box-shadow:none!important;border-radius:14px;line-height:1.1;font-size:12px;color:#57463a;transition:color .25s}
+.kn-nav a.kn-link.flex{grid-template-columns:auto auto;column-gap:2px}
+.kn-nav a.kn-link::before{content:"";grid-row:1;grid-column:1/-1;width:19px;height:19px;background:currentColor;-webkit-mask:var(--ic) center/contain no-repeat;mask:var(--ic) center/contain no-repeat;transform:translateY(3px);transition:transform .35s cubic-bezier(.3,1.8,.5,1),color .25s}
+.kn-nav a.kn-link::after{content:"";display:block!important;position:static;grid-row:2;grid-column:1/-1;width:5px!important;height:5px;margin:2px 0;border-radius:50%;background:#ea580c;transform:scale(0);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.kn-nav a.kn-link>span svg{width:11px;height:11px;display:block}
+
+.kn-nav a.kn-link.is-lit{color:#c2410c;font-weight:700}
+.kn-nav a.kn-link.is-lit::before{transform:translateY(0) scale(1.14)}
+.kn-nav a.kn-link.is-lit::after{transform:scale(1)}
+.kn-nav a.kn-link:hover::before{animation:kn-wiggle .5s ease}
+.kn-nav a.kn-link:focus-visible{outline:2px solid #ea580c;outline-offset:-4px}
+
+/* dropdowns start at the bar edge so they never cover the menu labels */
+.kn-nav .dropdown.mm{top:calc(100% - 3px)!important;padding-top:11px!important}
+}
+@keyframes kn-wiggle{35%{rotate:-10deg}70%{rotate:7deg}}
+@media (prefers-reduced-motion:reduce){.kn-nav a.kn-link,.kn-nav a.kn-link::before,.kn-nav a.kn-link::after{animation:none!important;transition:none!important}}
+
+/* icons */
+@media (min-width:1280px){
+.kn-nav a.kn-link[href="index.html"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2010.5%2012%203l9%207.5V21h-6v-6H9v6H3z%27/%3E%3C/svg%3E")}
+.kn-nav a.kn-link[href="index.html"].is-lit{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27black%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2010.5%2012%203l9%207.5V21h-6v-6H9v6H3z%27/%3E%3C/svg%3E")}
+.kn-nav a.kn-link[href="services.html"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M21%208%2012%203%203%208v8l9%205%209-5zM3%208l9%205%209-5M12%2013v8%27/%3E%3C/svg%3E")}
+.kn-nav a.kn-link[href="software.html"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Crect%20x%3D%273%27%20y%3D%273%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.5%27/%3E%3Crect%20x%3D%2714%27%20y%3D%273%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.5%27/%3E%3Crect%20x%3D%273%27%20y%3D%2714%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.5%27/%3E%3Crect%20x%3D%2714%27%20y%3D%2714%27%20width%3D%277%27%20height%3D%277%27%20rx%3D%271.5%27/%3E%3C/svg%3E")}
+.kn-nav a.kn-link[href="solutions.html"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2021h18M5%2021V4h9v17M14%2010h5v11M8%208h3M8%2012h3M8%2016h3%27/%3E%3C/svg%3E")}
+.kn-nav a.kn-link[href="features.html"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M12%203l2.7%205.6%206.1.8-4.5%204.3%201.1%206.1L12%2016.9%206.6%2019.8l1.1-6.1-4.5-4.3%206.1-.8z%27/%3E%3C/svg%3E")}
+.kn-nav a.kn-link[href="pricing.html"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M3%2012V4a1%201%200%200%201%201-1h8l9%209-9%209z%27/%3E%3Ccircle%20cx%3D%278%27%20cy%3D%278%27%20r%3D%271.5%27/%3E%3C/svg%3E")}
+.kn-nav a.kn-link[href="about.html"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Ccircle%20cx%3D%2712%27%20cy%3D%2712%27%20r%3D%279%27/%3E%3Cpath%20d%3D%27M12%2011v6M12%207.5v.01%27/%3E%3C/svg%3E")}
+.kn-nav a.kn-link[href="resources.html"]{--ic:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%2024%2024%27%20fill%3D%27none%27%20stroke%3D%27black%27%20stroke-width%3D%271.8%27%20stroke-linecap%3D%27round%27%20stroke-linejoin%3D%27round%27%3E%3Cpath%20d%3D%27M4%205a2%202%200%200%201%202-2h14v16H6a2%202%200%200%200-2%202zM4%2021V5%27/%3E%3C/svg%3E")}
+}
+
+/* Header without an outline: it sits directly on the hero background. A soft frost appears only after scrolling. */
+.kn-header{transition:background-color .3s,padding .3s}
+/* blur(0) is deliberate: the dropdown menus are positioned against this element */
+.kn-header .kn-bar{border:0!important;background:transparent!important;box-shadow:none!important;-webkit-backdrop-filter:blur(0)!important;backdrop-filter:blur(0)!important}
+.kn-header.shadow-md{background:rgba(255,250,244,.84);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+
+/* glass navbar in the pricing colours: navy with pink, orange and sage */
+.kn-header,.kn-header.shadow-md{background:linear-gradient(100deg,rgba(255,122,26,.3),rgba(11,16,38,0) 30%,rgba(11,16,38,0) 65%,rgba(255,77,109,.28),rgba(143,174,130,.3)),rgba(14,20,42,.88);-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);border-bottom:1px solid rgba(255,255,255,.18);box-shadow:0 14px 30px -22px rgba(5,10,28,.8)}
+.kn-header .kn-bar>a img{background:rgba(255,255,255,.94);border-radius:12px;padding:3px 8px}
+.kn-header .kn-login{color:#fff}
+.kn-header #menuBtn{color:#fff;border-color:rgba(255,255,255,.4)}
+.kn-header .kn-view{background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.45);color:#fff}
+.kn-header .kn-view:hover{background:rgba(255,255,255,.24)}
+@media (min-width:1280px){
+.kn-header .kn-nav{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
+.kn-header .kn-wave path:first-of-type{fill:rgba(255,255,255,.16)}
+.kn-header .kn-nav a.kn-link{color:#eef1fa}
+.kn-header .kn-nav a.kn-link.is-lit{color:#ffb066}
+.kn-header .kn-nav a.kn-link::after{background:#ffb066}
+}
+#siteHeader .kn-bar{background:transparent!important;border:0!important;box-shadow:none!important}
