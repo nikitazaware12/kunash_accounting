@@ -6,9 +6,9 @@
   stage.addEventListener('pointermove', e => {
     const r = stage.getBoundingClientRect();
     const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    art.style.transform = `translate(${x * 18}px, ${y * 14}px)`;
+    if (art) art.style.transform = `translate(${x * 18}px, ${y * 14}px)`;
     stage.style.setProperty('--mx', `${e.clientX - r.left}px`);
     stage.style.setProperty('--my', `${e.clientY - r.top}px`);
   });
-  stage.addEventListener('pointerleave', () => { art.style.transform = ''; });
+  stage.addEventListener('pointerleave', () => { if (art) art.style.transform = ''; });
 })();

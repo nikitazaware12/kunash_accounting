@@ -1,0 +1,108 @@
+@font-face{font-family:"Cormorant";src:url(../fonts/cormorant-garamond-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* About page: "What we offer", in the login page's glass look */
+main>section#offer.of-sec{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(130deg,#e3e8dc,#b7c4af 55%,#cfd5c3)!important}
+.of-bg{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.of-bg b{position:absolute;border-radius:50%;filter:blur(55px);animation:lx-drift 14s ease-in-out infinite alternate}
+.of-bg b:nth-child(1){width:420px;height:420px;left:2%;top:36%;background:#f58a2e;opacity:.75}
+.of-bg b:nth-child(2){width:380px;height:380px;right:4%;top:-8%;background:#ffc27d;opacity:.8;animation-delay:-5s}
+.of-bg b:nth-child(3){width:440px;height:440px;right:24%;bottom:-24%;background:#6f8a68;opacity:.8;animation-delay:-9s}
+.of-bg img{position:absolute;top:-60px;left:calc(var(--i)*18% - 12%);width:calc(20px + var(--i)*3px);opacity:0;animation:of-fall 12s linear calc(var(--i)*-2.3s) infinite}
+main>section#offer h2{font:700 clamp(32px,3.8vw,48px)/1.1 "Cormorant",Georgia,serif!important;color:#1d2b19!important}
+#offer .max-w-2xl{max-width:52rem}
+#offer h2 em{font-style:normal;color:#8a3306}
+.of-wrap{position:relative;max-width:68rem;margin:0 auto}
+.of-stage{position:relative;z-index:1;overflow:hidden;isolation:isolate;height:31rem;border:1px solid rgba(255,255,255,.85);border-radius:30px;background:radial-gradient(60% 45% at 50% 70%,rgba(255,146,52,.4),transparent 72%),linear-gradient(150deg,rgba(130,152,122,.55),rgba(163,178,157,.35));-webkit-backdrop-filter:blur(22px) saturate(140%);backdrop-filter:blur(22px) saturate(140%);box-shadow:0 40px 70px -34px rgba(38,56,34,.55),inset 0 1px 0 #fff}
+.of-stage:after{content:"";position:absolute;inset:0;z-index:3;pointer-events:none;background:radial-gradient(260px circle at var(--mx,50%) var(--my,0%),rgba(255,255,255,.28),transparent 70%)}
+.of-scene{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;padding-top:3.8rem;opacity:0;transition:opacity .8s;background:radial-gradient(34% 44% at 50% 40%,color-mix(in srgb,var(--c) 42%,transparent),transparent 72%)}
+.of-scene img{height:15.5rem;width:auto;filter:drop-shadow(0 22px 22px rgba(60,40,10,.3));translate:0 30px;scale:.85;transition:translate .8s,scale .8s}
+.of-coin{position:absolute;z-index:1;width:46px;pointer-events:none;animation:lx-spin 7s ease-in-out infinite}
+.of-coin.c1{top:3.6rem;left:62%}.of-coin.c2{top:12rem;left:35%;width:32px;animation-delay:-3s}
+.of-chip{grid-area:1/1;display:flex;align-items:center;gap:.55rem;margin:0;padding:.4rem 1rem .4rem .4rem;border:1px solid #fff;border-radius:99px;background:rgba(255,255,255,.7);font-size:.8rem;color:#3d4a37;box-shadow:0 10px 20px -10px rgba(38,56,34,.5);opacity:0;translate:0 -14px;transition:opacity .35s,translate .45s cubic-bezier(.3,1.6,.5,1)}
+.of-chip i{width:1.35rem;height:1.35rem;border-radius:50%;background:linear-gradient(140deg,#f9973f,#d9540a);box-shadow:inset 0 0 0 .38rem rgba(255,255,255,.55)}
+.of-chip b{color:#1d2b19}
+.of-side li{display:flex;align-items:center;gap:.65rem;padding:.5rem .8rem .5rem .5rem;border:1px solid rgba(255,255,255,.85);border-radius:16px;background:rgba(255,255,255,.45);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);font-size:.82rem;font-weight:500;line-height:1.35;color:#1d2b19;box-shadow:0 12px 20px -16px rgba(38,56,34,.7);pointer-events:auto;transition:translate .3s,background .3s}
+.of-side.right li{flex-direction:row-reverse;padding:.5rem .5rem .5rem .8rem;text-align:right}
+.of-side li:hover{translate:6px 0;background:rgba(255,255,255,.8)}
+.of-side.right li:hover{translate:-6px 0}
+.of-ico{display:grid;flex:0 0 2.25rem;height:2.25rem;place-items:center;border-radius:12px;color:#fff;background:linear-gradient(140deg,#f9973f,#d9540a);box-shadow:0 8px 14px -8px #d9540a}
+.of-ico svg{width:1.15rem;height:1.15rem}
+.of-side li:hover .of-ico{animation:lx-spin .8s}
+.of-card{position:absolute;top:.5rem;left:0;display:flex;height:8rem;align-items:center;gap:1rem;padding:.4rem;overflow:hidden;border:1px solid rgba(255,255,255,.85);border-radius:1.35rem;background:linear-gradient(140deg,rgba(255,255,255,.55),rgba(130,152,122,.28));-webkit-backdrop-filter:blur(18px) saturate(150%);backdrop-filter:blur(18px) saturate(150%);box-shadow:inset 0 1px 0 #fff;color:#1d2b19;transition:left .7s cubic-bezier(.45,0,.2,1),width .7s cubic-bezier(.45,0,.2,1),translate .3s,border-color .3s,opacity .4s}
+.of-card:hover{translate:0 -6px;border-color:#f4862b}
+.of-card.on{background:linear-gradient(120deg,rgba(255,255,255,.82),rgba(255,190,130,.38));border-color:#fff}
+.of-card.on:after{content:"";position:absolute;top:0;bottom:0;left:-90px;width:70px;transform:skewX(-20deg);background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);animation:lx-shine 3s ease-in-out infinite;pointer-events:none}
+.of-thumb{position:relative;flex:0 0 5.4rem;height:100%;overflow:hidden;border:1px solid rgba(255,255,255,.9);border-radius:1rem;background:linear-gradient(160deg,rgba(255,255,255,.75),rgba(255,176,106,.35))}
+.of-num{font-size:.72rem;font-weight:700;letter-spacing:.14em;color:#d9540a}
+.of-title{font:700 1.45rem/1.15 "Cormorant",Georgia,serif}
+.of-desc{margin-top:.25rem;font-size:.8rem;line-height:1.4;color:#33402d}
+.of-scenes{position:absolute;inset:0;z-index:-1}
+.of-scene.on{opacity:1}
+.of-scene.on img{translate:0 0;scale:1;animation:of-float 5s ease-in-out infinite}
+
+.of-chips{position:absolute;top:1.1rem;left:0;right:0;display:grid;justify-items:center}
+.of-chip.on{opacity:1;translate:0 0;transition-delay:.15s}
+
+.of-detail{position:absolute;top:4.2rem;left:1.5rem;right:1.5rem;display:flex;justify-content:space-between;visibility:hidden;pointer-events:none}
+.of-detail.on{visibility:visible}
+.of-side{display:flex;flex-direction:column;justify-content:center;gap:.8rem;width:min(18.5rem,32%);height:14.5rem;margin:0;padding:0;list-style:none}
+
+.of-detail.on li{animation:of-left .5s calc(var(--k)*.12s) backwards}
+.of-detail.on .right li{animation-name:of-right}
+
+/* Card strip: JavaScript sets each card's position so the strip slides right to left */
+.of-row{position:absolute;left:1.25rem;right:1.25rem;bottom:.8rem;height:9rem;overflow:hidden}
+.of-card.jump{transition:none;opacity:0}
+.of-thumb img{width:100%;height:100%;object-fit:contain;padding:.3rem .2rem 1.1rem;transition:scale .4s,rotate .4s}
+.of-card:hover .of-thumb img{scale:1.16;rotate:-4deg}
+.of-short{position:absolute;left:0;right:0;bottom:.35rem;text-align:center;font-size:.68rem;font-weight:700;color:#1c1f3a;transition:opacity .3s}
+.of-card.on .of-short{opacity:0}
+.of-card.on .of-thumb img{padding-bottom:.3rem}
+.of-info{display:flex;flex:0 0 18.5rem;flex-direction:column;opacity:0;translate:24px 0;transition:opacity .3s,translate .4s}
+.of-card.on .of-info{opacity:1;translate:0 0;transition-delay:.3s}
+.of-go{position:absolute;right:.8rem;bottom:.7rem;width:2.5rem;height:2.5rem;opacity:0;scale:.4;transition:opacity .3s,scale .4s}
+.of-card.on .of-go{opacity:1;scale:1}
+.of-go svg{width:100%;height:100%;fill:none;stroke:#fff;stroke-width:2.5;stroke-linecap:round;stroke-linejoin:round;border-radius:50%;background:linear-gradient(140deg,#f9973f,#d9540a)}
+.of-go circle{stroke:#ffd9ad;stroke-width:3;stroke-dasharray:1;stroke-dashoffset:1;transform:rotate(-90deg);transform-origin:center}
+.of-stage.go .of-card.on circle{animation:of-ring 3s linear forwards}
+.of-stage.hold .of-card.on circle{animation-play-state:paused}
+.of-card.on:hover .of-go path{animation:of-nudge .7s ease-in-out infinite}
+
+@media(max-width:860px){
+  .of-stage{height:39rem}
+  .of-coin{display:none}
+  .of-title{font-size:1.1rem}
+  .of-scene img{height:12rem}
+  .of-detail{top:16.5rem;left:.75rem;right:.75rem}
+  .of-side{width:100%;height:auto;gap:.4rem}
+  .of-side.right{display:none}
+  .of-side li{padding:.45rem .6rem;font-size:.76rem}
+  .of-row{left:.75rem;right:.75rem;height:10.5rem;bottom:.4rem}
+  .of-card{height:9.5rem;gap:.6rem;border-radius:1rem;padding:.3rem}
+  .of-thumb{flex-basis:3.6rem}
+  .of-info{flex:1;min-width:0;padding-bottom:1.6rem}
+  .of-title{font-size:.9rem}
+  .of-desc{font-size:.7rem}
+  .of-go{right:.4rem;bottom:.35rem;width:1.9rem;height:1.9rem}
+  .of-short{font-size:.55rem}
+}
+@keyframes of-fall{8%{opacity:.85}85%{opacity:.7}to{transform:translate(80px,700px) rotate(320deg);opacity:0}}
+@keyframes lx-drift{to{transform:translate(70px,-50px) scale(1.15)}}
+@keyframes lx-spin{50%{transform:translateY(-10px) rotateY(180deg)}}
+@keyframes lx-shine{0%,40%{left:-90px}90%,100%{left:115%}}
+@keyframes of-ring{to{stroke-dashoffset:0}}
+@keyframes of-float{50%{transform:translateY(-10px)}}
+@keyframes of-nudge{50%{transform:translateX(3px)}}
+@keyframes of-left{from{opacity:0;translate:-36px 0}}
+@keyframes of-right{from{opacity:0;translate:36px 0}}
+@media(prefers-reduced-motion:reduce){#offer *,#offer *:after{animation:none!important;transition:none!important}.of-bg img{display:none}}
+
+/* Rotating orbit rings behind the illustration */
+.of-details:before,.of-details:after{content:"";position:absolute;z-index:-1;left:50%;top:3.9rem;width:15rem;height:15rem;margin-left:-7.5rem;border-radius:50%;border:1.5px dashed rgba(249,115,22,.45);animation:of-spin 26s linear infinite}
+.of-details:after{top:2.4rem;width:18rem;height:18rem;margin-left:-9rem;border:1.5px solid transparent;border-top-color:rgba(249,115,22,.7);border-bottom-color:rgba(138,158,112,.8);animation:of-spin 9s linear infinite reverse}
+
+/* connector from each point towards the illustration, with a travelling light */
+.of-side li:after{content:"";position:absolute;top:50%;left:100%;width:2.2rem;height:2px;background:linear-gradient(90deg,#f4862b,transparent) 0 0/100% 100%;animation:of-pulse 1.8s calc(var(--k)*.3s) ease-in-out infinite}
+.of-side.right li:after{left:auto;right:100%;rotate:180deg}
+@media(max-width:860px){.of-side li:after,.of-details:after{display:none}.of-details:before{top:2.5rem;width:13rem;height:13rem;margin-left:-6.5rem}}
+@keyframes of-spin{to{rotate:360deg}}
+@keyframes of-pulse{50%{opacity:.25;scale:.6 1}}
