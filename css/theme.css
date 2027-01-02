@@ -1,0 +1,38 @@
+/* Site-wide fonts and the light hero colours */
+@font-face{font-family:"Figtree";font-weight:400;font-display:swap;src:url(../fonts/figtree-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:500;font-display:swap;src:url(../fonts/figtree-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:600;font-display:swap;src:url(../fonts/figtree-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:700;font-display:swap;src:url(../fonts/figtree-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Figtree";font-weight:800;font-display:swap;src:url(../fonts/figtree-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:400;font-display:swap;src:url(../fonts/poppins-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:500;font-display:swap;src:url(../fonts/poppins-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Poppins";font-weight:600;font-display:swap;src:url(../fonts/poppins-latin-600-normal.woff2) format("woff2")}
+
+/* every heading uses the same face */
+html body h1,html body h2,html body h3,html body h4,html body h5,html body h6,html body h1 *,html body h2 *,html body h3 *,html body .of-title{font-family:"Figtree",system-ui,sans-serif!important;letter-spacing:-.01em}
+
+/* pricing hero on light sage */
+.price-page section#plans#plans{background:#fff8ec!important}
+.price-page #plans h1,.price-page #plans button b,.price-page #plans button b~span,.price-page #plans h1~p,.price-page #plans .period,.price-page #plans ul.mt-6,.price-page #plans ul.mt-9{color:#1d2b19}
+.price-page #plans .period[aria-pressed=true]{color:#fff}
+.price-page #plans h1 .text-brand{color:#d9540a}
+.price-page #plans .bg-tint{background:#fff;color:#b9480a}
+.price-page #plans .pr-grid>article{background:#fff;border:1px solid #d3dfcb;box-shadow:0 24px 34px -26px rgba(40,60,30,.6)}
+.price-page #plans .pr-grid>article:hover,.price-page #plans .pr-grid>article:focus-within{background:#fff;box-shadow:0 30px 40px -22px rgba(40,60,30,.65)}
+.price-page #plans .pr-grid>article *{color:#1d2b19}
+.price-page #plans .pr-grid>article h2,.price-page #plans .pr-grid>article>span.absolute,.price-page #plans .pr-grid>article>span.absolute *,.price-page #plans .pr-grid>article li:before{color:#fff}
+.price-page #plans .pr-grid h2+p,.price-page #plans .pr-grid h2+p~p,.price-page #plans .pr-grid h2+p~p span:last-child{color:#55634d}
+.price-page #plans .pr-grid>article:not(:nth-child(2)) a,.price-page #plans .pr-grid>article:not(:nth-child(2)) a *{color:#b9480a}
+.price-page #plans .pr-grid>article:not(:nth-child(2)) a{background:#fff;border:1.5px solid #ea580c}
+.price-page #plans .pr-grid>article:not(:nth-child(2)) a:hover{background:#fff1e5}
+.price-page #plans .pr-grid>article:nth-child(2) a,.price-page #plans .pr-grid>article:nth-child(2) a *{color:#fff}
+
+/* software page diagram title on light sage */
+main#main .hx-hero h1,main#main .hx-hero h1 *,main#main .hx-hero h2,main#main .hx-hero h2 *{color:#1d2b19}
+main#main .hx-hero h1 span{color:#d9540a}
+main#main .hx-hero p{color:#46543f}
+.price-page #plans .pr-grid .face{background:#fff;border:2px solid #ea580c}
+.price-page #plans .pr-grid .face h2,.price-page #plans .pr-grid .face li:before{color:#fff}
+.price-page #plans .pr-grid .face a,.price-page #plans .pr-grid .face a *{color:#fff}
+/* hero screenshot on About and Resources: show the whole image */
+.kn-art img[src*="screen-dashboard-v2"]{height:auto!important;aspect-ratio:1344/756;object-fit:contain}

@@ -1,18 +1,18 @@
-/* one dark, full-width hero on every page except pricing */
-#main .kh-hero,#main .hx-hero,#main .kn-hero{color:#fff;background:radial-gradient(circle at 6% 95%,rgba(255,135,40,.9),transparent 38%),radial-gradient(circle at 92% 5%,rgba(255,100,130,.85),transparent 40%),radial-gradient(circle at 92% 98%,rgba(145,185,130,.9),transparent 42%),radial-gradient(circle at 30% 0,rgba(255,140,50,.38),transparent 34%),linear-gradient(135deg,#1c2544,#2a314c 55%,#2f4640)!important}
+/* one light sage, full-width hero on every page */
+main#main .kh-hero,main#main .hx-hero,main#main .kn-hero{color:#1d2b19;background:#fff8ec!important;animation:none}
 #main{overflow-x:clip}
 /* full section, no box */
 #main .kn-hero{width:100vw;max-width:none;margin:-1.75rem 0 0 calc(50% - 50vw);border-radius:0;padding:56px max(24px,calc((100vw - 72rem)/2))}
 #main>section:first-child>div>.kn-hero:first-child{margin-bottom:-.75rem}
 #main .kn-hero.mb-10{margin-top:-3rem;margin-bottom:2.5rem}
 #main .hx-hero:before{content:none}
-#main .kn-copy h1,#main .kn-copy a{color:#fff}
-#main .kn-copy p{color:#dbe6e0}
-#main .kn-copy .kh-b{color:#fff;border-color:#a9c49c;background:rgba(255,255,255,.1)}
-#main .kh-hero .kh-title,#main .kh-hero .kh-title .hl{color:#fff!important;background:none!important;-webkit-text-fill-color:#fff!important}
-#main .kh-hero .kh-title .hl2{color:#ff9a45!important;-webkit-text-fill-color:#ff9a45!important}
-#main .kh-hero .kh-title .rt b{color:#ffc18a!important;-webkit-text-fill-color:#ffc18a!important}
-#main .kh-hero .kh-sub{color:#dbe6e0!important}
+#main .kn-copy h1{color:#1d2b19}
+#main .kn-copy p{color:#46543f}
+#main .kn-copy .kh-a{color:#fff}
+#main .kn-copy .kh-b{color:#b9480a;border-color:#ea580c;background:#fff}
+main#main .kh-hero .kh-title,main#main .kh-hero .kh-title .hl{color:#1d2b19!important;background:none!important;-webkit-text-fill-color:#1d2b19!important}
+main#main .kh-hero .kh-title .hl2,main#main .kh-hero .kh-title .rt b{color:#d9540a!important;background:none!important;-webkit-text-fill-color:#d9540a!important}
+main#main .kh-hero .kh-sub{color:#46543f!important}
 
 /* glass diagram */
 .hx a[data-k="accounting"] .t-top{fill:url(#gx-accounting)}
@@ -46,10 +46,10 @@
 .hx a text{fill:#fff;paint-order:stroke;stroke:rgba(0,0,0,.25);stroke-width:2px}
 .hx a .node{transition:transform .35s cubic-bezier(.3,1.6,.5,1),filter .3s;transform-box:fill-box;transform-origin:center}
 .hx a:hover .node,.hx a.on .node{transform:scale(1.1)}
-.hx .wire .track{stroke:rgba(255,255,255,.22);stroke-width:8}
+.hx .wire .track{stroke:rgba(40,70,30,.16);stroke-width:8}
 .hx .wire.on .flow{opacity:1;stroke-width:5}
 .hx .hubdisc{fill:rgba(255,255,255,.94);stroke:#ffb06b;stroke-width:5}
 .hx .halo{fill:rgba(255,255,255,.14);stroke:rgba(255,255,255,.6);stroke-width:1.5;filter:drop-shadow(0 0 26px rgba(255,140,50,.85))}
-.hx .ring{stroke:rgba(255,255,255,.6)}
+.hx .ring{stroke:rgba(40,70,30,.35)}
 .hx svg .dot{fill:#ffb06b}
 @media(prefers-reduced-motion:reduce){.hx a .node{transition:none}}
