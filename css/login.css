@@ -78,6 +78,7 @@ main.auth~footer{margin-top:0}
 .dx .lx-form form input:focus,.dx .lx-form form select:focus{border-color:#ea6a1c;background-color:#fff;box-shadow:0 0 0 4px rgba(234,106,28,.18)}
 @media(max-width:900px){.dx .lx-card{grid-template-columns:1fr}.dx .lx-form{order:0}.dx-screen{flex:none;min-height:0;aspect-ratio:16/10}}
 .dx .lx-eye{align-self:flex-start}
+<<<<<<< HEAD
 
 /* login and sign-up: off-white page, box keeps its original sage glass colours */
 .lx:not(.dx){background:#fbf8f1}
@@ -85,3 +86,5 @@ main.auth~footer{margin-top:0}
 .lx:not(.dx),.lx:not(.dx) .lx-card,.lx:not(.dx) .lx-card h1,.lx:not(.dx) .lx-card h2{font-family:Figtree,sans-serif}
 #main.auth .lx:not(.dx) h1,#main.auth .lx:not(.dx) h2{font-family:Figtree,sans-serif!important;letter-spacing:-.02em}
 .lx:not(.dx) .lx-bg{display:none}
+=======
+>>>>>>> 3404702d718a288ae9f93f4a4f9449723e97eaac
